@@ -1,42 +1,36 @@
 public class Main {
     public static void main(String[] args) {
-        University university = new University("Astana IT University", 4);
+        University uni = new University(3);
 
-        Course java = new Course("Object-Oriented Programming", 5, 2);
-        Course calculus = new Course("Calculus I");
-        Course algorithms = new Course("Algorithms and Data Structures", 6, 30);
+        Course c1 = new Course("OOP Java", 6);
+        Course c2 = new Course("Databases"); // по умолчанию 5 кредитов
+        Course c3 = new Course("Algorithms", 6);
 
-        university.add(java);
-        university.add(calculus);
-        university.add(algorithms);
+        uni.add(c1);
+        uni.add(c2);
+        uni.add(c3);
 
-        System.out.println("=== All courses ===");
-        university.printAll();
+        // Проверка переполнения
+        uni.add(new Course("Extra Course", 4));
 
-        System.out.println("\n=== Enrolling students in OOP ===");
-        System.out.println("Enroll 1: " + java.enrollStudent());
-        System.out.println("Enroll 2: " + java.enrollStudent());
-        System.out.println("Enroll 3 (full): " + java.enrollStudent());
-        System.out.println("Has seats: " + java.hasAvailableSeats());
-        System.out.println("Drop 1: " + java.dropStudent());
-        System.out.println("Has seats after drop: " + java.hasAvailableSeats());
+        System.out.println("All courses:");
+        uni.printAll();
 
-        System.out.println("\n=== Statistics & Filter ===");
-        System.out.printf("Average credits: %.2f%n", university.averageCredits());
-        System.out.println("Available courses:");
-        for (Course c : university.getAvailableCourses()) {
-            System.out.println("  " + c);
-        }
+        System.out.println("Average credits: " + uni.averageCredits());
+        System.out.println("Open courses: " + uni.openCoursesCount());
 
-        System.out.println("\n=== Search & Remove ===");
-        System.out.println("Find 'Calculus I': " + university.findByTitle("Calculus I"));
-        System.out.println("Remove ID " + calculus.getId() + ": " + university.removeById(calculus.getId()));
+        System.out.println("Close c1: " + c1.closeEnrollment());
+        System.out.println("Is c1 heavy? " + c1.isHeavyCourse());
+        System.out.println("Open courses after close: " + uni.openCoursesCount());
+
+        System.out.println("Find c2: " + uni.findById(c2.getId()));
+        System.out.println("Remove c2: " + uni.removeById(c2.getId()));
+
         System.out.println("Courses after removal:");
-        university.printAll();
+        uni.printAll();
 
-        System.out.println("\n=== Validation Demo ===");
         try {
-            new Course("Invalid Course", -3, 20);
+            new Course("Broken Course", -2);
         } catch (IllegalArgumentException e) {
             System.out.println("Rejected: " + e.getMessage());
         }
